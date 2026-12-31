@@ -963,7 +963,7 @@ async function sync(){if(!ses)return;if(busy){again=true;return}busy=true;const 
  finally{busy=false;if(again){again=false;queue()}}}
 function queue(){clearTimeout(timer);if(ses)timer=setTimeout(sync,1500)}
 $('auth').onsubmit=async e=>{e.preventDefault();const f=e.target,up=e.submitter?.value==='up',c={email:f.elements.email.value.trim(),password:f.elements.pw.value};say('Please wait…');
- try{const j=await sb(up?'/auth/v1/signup':'/auth/v1/token?grant_type=password',c);if(!j.access_token)return say('Check your email to confirm the account, then sign in.');
+ try{const j=await sb(up?'/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname):'/auth/v1/token?grant_type=password',c);if(!j.access_token)return say('Check your email to confirm the account, then sign in.');
   const has=KS.some(k=>db[k].length);
   if(db.owner&&db.owner!==j.user.id){if(has&&!confirm('This device holds another account\'s data. Remove it and continue? Download a backup first if it was not synced.'))return ui();db={del:{}};KS.forEach(k=>db[k]=[])}
   else if(!db.owner&&has&&!confirm('Upload the data on this device to '+c.email+'?'))return ui();
@@ -972,6 +972,8 @@ $('syncNow').onclick=sync;
 $('signOut').onclick=()=>{if(confirm('Sign out? Data stays on this device.'))setSes(null)};
 addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
 ui();dates();draw();sync();
+const back=location.hash;
+if(/access_token=|error_description=/.test(back)){history.replaceState(null,'',location.pathname+'#dashboard');show('dashboard');say(back.includes('access_token=')?'Email confirmed. Please sign in.':'That link did not work or has expired. Try signing in, or create the account again.')}
 if('serviceWorker'  in navigator)navigator.serviceWorker.register('sw.js');
 })();
 </script>
