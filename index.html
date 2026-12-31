@@ -197,7 +197,9 @@ progress{width:100%;accent-color:var(--o)}.rs{display:grid;place-items:center}#m
 
 <main>
 <section id="home" class="page"><div class="promo"><h1>Automated construction budgets, schedules &  Planning</h1><p>Enter your building details once. Auto Plan drafts the quantities, the schedule and the delay risk in seconds.</p><button class="btn" data-go="autoplan">Try Auto Plan</button></div><h2>What Auto Plan gives you</h2><div class="net"><div class="card"><h4>Bill of Quantities</h4><p>Earthwork, concrete, steel, centring, masonry and finishes, priced item by item.</p></div><div class="card"><h4>CPM schedule</h4><p>A Gantt chart that shows which activities are critical and set your finish date.</p></div><div class="card"><h4>PERT risk dates</h4><p>500 simulation runs give P50, P80 and P90 completion dates.</p></div><div class="card"><h4>Resource view</h4><p>See how many activities run at the same time and plan crews around the peaks.</p></div></div><div class="box" style="margin-top:18px"><h3 style="margin-top:0">Why it helps</h3><ul style="padding-left:20px"><li>Quote clients with an itemised estimate instead of a rough guess.</li><li>Order material and book mestris before the work needs them.</li><li>Promise a handover date with a buffer for delays.</li><li>Download the results to share with your team.</li></ul><p class="mut">Results are planning estimates. Confirm quantities, rates and structural details with your engineer.</p></div></section>
-<section id="dashboard" class="page"><h2>Dashboard</h2><div id="kpi" class="kpi"></div><div class="box" id="dash"></div><div class="btns"><button class="btn ghost" id="bk">Download backup</button><label class="btn ghost rs">Restore backup<input type="file" id="rs" accept=".json" hidden></label></div><p class="mut">Projects, logs and costs are saved only on this device. Download a backup regularly.</p></section><section id="projects" class="page"><h2>Projects</h2><div id="L-projects"></div><form class="box" data-k="projects"><h3>New project</h3><div class="row"><div class="f"><label>Project name<input name="name" type="text" required></label></div><div class="f"><label>Client<input name="client" type="text" ></label></div><div class="f"><label>Site location<input name="site" type="text" ></label></div><div class="f"><label>Budget (₹)<input name="budget" type="number" min="0"></label></div><div class="f"><label>Due date<input name="due" type="date" ></label></div></div><button class="btn">Add project</button></form><form class="box" data-k="tasks"><h3>New task</h3><div class="row"><div class="f"><label>Project<select name="pid"></select></label></div><div class="f"><label>Task<input name="name" type="text" required></label></div><div class="f"><label>Assigned to<input name="who" type="text" ></label></div><div class="f"><label>Due date<input name="due" type="date" ></label></div></div><button class="btn">Add task</button></form><div id="L-tasks"></div></section><section id="log" class="page"><h2>Daily site log</h2><form class="box" data-k="logs"><h3>New entry</h3><div class="row"><div class="f"><label>Project<select name="pid"></select></label></div><div class="f"><label>Date<input name="date" type="date" required></label></div><div class="f"><label>Workers on site<input name="workers" type="number" min="0"></label></div><div class="f"><label>Weather<select name="weather"><option>Clear</option><option>Cloudy</option><option>Rain</option><option>Extreme heat</option></select></label></div><div class="f"><label>Work done<input name="name" type="text" required></label></div><div class="f"><label>Delays or issues<input name="issue" type="text" ></label></div></div><button class="btn">Save entry</button></form><div id="L-logs"></div></section><section id="costs" class="page"><h2>Costs</h2><form class="box" data-k="costs"><h3>New expense</h3><div class="row"><div class="f"><label>Project<select name="pid"></select></label></div><div class="f"><label>Date<input name="date" type="date" required></label></div><div class="f"><label>Category<select name="cat"><option>Material</option><option>Labour</option><option>Equipment hire</option><option>Subcontract</option><option>Other</option></select></label></div><div class="f"><label>Description<input name="name" type="text" required></label></div><div class="f"><label>Amount (₹)<input name="amount" type="number" required min="0"></label></div></div><button class="btn">Add expense</button></form><div id="L-costs"></div></section>
+<section id="dashboard" class="page"><h2>Dashboard</h2><div id="kpi" class="kpi"></div><div class="box" id="dash"></div><div class="btns"><button class="btn ghost" id="bk">Download backup</button><label class="btn ghost rs">Restore backup<input type="file" id="rs" accept=".json" hidden></label></div><div class="box" id="acct"><h3>Account &amp; cloud sync</h3><p class="mut" id="syncMsg"></p>
+<form id="auth"><div class="row"><div class="f"><label>Email<input name="email" type="email" required autocomplete="username"></label></div><div class="f"><label>Password<input name="pw" type="password" required minlength="8" autocomplete="current-password"></label></div></div><div class="btns"><button class="btn" value="in">Sign in</button><button class="btn ghost" value="up">Create account</button></div></form>
+<div class="btns" id="signed" hidden><button class="btn ghost" id="syncNow" type="button">Sync now</button><button class="btn ghost" id="signOut" type="button">Sign out</button></div></div></section><section id="projects" class="page"><h2>Projects</h2><div id="L-projects"></div><form class="box" data-k="projects"><h3>New project</h3><div class="row"><div class="f"><label>Project name<input name="name" type="text" required></label></div><div class="f"><label>Client<input name="client" type="text" ></label></div><div class="f"><label>Site location<input name="site" type="text" ></label></div><div class="f"><label>Budget (₹)<input name="budget" type="number" min="0"></label></div><div class="f"><label>Due date<input name="due" type="date" ></label></div></div><button class="btn">Add project</button></form><form class="box" data-k="tasks"><h3>New task</h3><div class="row"><div class="f"><label>Project<select name="pid"></select></label></div><div class="f"><label>Task<input name="name" type="text" required></label></div><div class="f"><label>Assigned to<input name="who" type="text" ></label></div><div class="f"><label>Due date<input name="due" type="date" ></label></div></div><button class="btn">Add task</button></form><div id="L-tasks"></div></section><section id="log" class="page"><h2>Daily site log</h2><form class="box" data-k="logs"><h3>New entry</h3><div class="row"><div class="f"><label>Project<select name="pid"></select></label></div><div class="f"><label>Date<input name="date" type="date" required></label></div><div class="f"><label>Workers on site<input name="workers" type="number" min="0"></label></div><div class="f"><label>Weather<select name="weather"><option>Clear</option><option>Cloudy</option><option>Rain</option><option>Extreme heat</option></select></label></div><div class="f"><label>Work done<input name="name" type="text" required></label></div><div class="f"><label>Delays or issues<input name="issue" type="text" ></label></div></div><button class="btn">Save entry</button></form><div id="L-logs"></div></section><section id="costs" class="page"><h2>Costs</h2><form class="box" data-k="costs"><h3>New expense</h3><div class="row"><div class="f"><label>Project<select name="pid"></select></label></div><div class="f"><label>Date<input name="date" type="date" required></label></div><div class="f"><label>Category<select name="cat"><option>Material</option><option>Labour</option><option>Equipment hire</option><option>Subcontract</option><option>Other</option></select></label></div><div class="f"><label>Description<input name="name" type="text" required></label></div><div class="f"><label>Amount (₹)<input name="amount" type="number" required min="0"></label></div></div><button class="btn">Add expense</button></form><div id="L-costs"></div></section>
 
 <section id="centring" class="page">
   <div class="hero"><h1>Centring &amp; steel calculator</h1>
@@ -323,7 +325,7 @@ progress{width:100%;accent-color:var(--o)}.rs{display:grid;place-items:center}#m
 <section id="contact" class="page">
   <h2>Get in touch</h2><p class="sub">Call, email or send a message — we reply fast.</p>
   <div class="grid2"><div class="box"><p><b>Hyderabad office</b><br>BuildIT, Hitech City, Hyderabad 500081</p>
-    <p style="margin-top:12px"><b>Helpline</b> <a href="tel:+916304877983">+91 6304877983</a> (Mon–Sat 9–7)</p><p><b>Email</b> nbraju@hotmail.com</p>
+    <p style="margin-top:12px"><b>Helpline</b> <a href="tel:+919948680017">+91 9948680017</a> (Mon–Sat 9–7)</p><p><b>Email</b> nbraju@hotmail.com</p>
     <p class="mut" style="margin-top:14px">We use your phone number only to contact you about your enquiry or listing.</p></div>
     <div class="box"><h3 style="margin-top:0">Quick message</h3><form id="f-contact" novalidate></form></div></div>
 </section>
@@ -360,6 +362,9 @@ progress{width:100%;accent-color:var(--o)}.rs{display:grid;place-items:center}#m
 
 <script>
 /* ============ CONFIG ============ */
+// Supabase: Project Settings > API. Use the anon/publishable key, never the service_role key.
+const SB_URL = 'https://xblzmvfdpouksiwrnzsl.supabase.co';
+const SB_KEY = 'sb_publishable_NQrRktt96lMcBSTki1JRAQ_MfL6HsCD';
 const API   = 'https://script.google.com/macros/s/AKfycbwt5yo5IOeH1Y-MYZ396nppKcNuu94qc232NuRUmY8Gly7saD3cadpg0DeitwEW3zwjRA/exec';
 const TOKEN = '7U4ANqbVpvryAWsm';
 
@@ -392,7 +397,7 @@ async function post(action, p = {}) {
   try { const r = await fetch(API, {method:'POST', headers:{'Content-Type':'text/plain'}, body}); return await r.json(); }
   catch (e) { return navigator.onLine ? {ok:true, unverified:true} : {ok:false, error:'No internet connection'}; }
 }
-const errBox = fn => `<div class="empty">Could not load right now. <button class="b" onclick="${fn}()">Retry</button> or call +91 6304877983.</div>`;
+const errBox = fn => `<div class="empty">Could not load right now. <button class="b" onclick="${fn}()">Retry</button> or call +91 9948680017.</div>`;
 function filt(inp, box){ $(inp).addEventListener('input', e => { const q = e.target.value.toLowerCase();
   $(box).querySelectorAll('.card').forEach(c => c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none'); }); }
 
@@ -420,7 +425,7 @@ function mkForm(id, fields, label, run, done) {
     const btn = f.querySelector('.btn'); btn.disabled = true; btn.textContent = 'Sending…';
     const r = await run(vals); btn.disabled = false; btn.textContent = label;
     if (r.ok) { KEEP.forEach(k => vals[k] && ls.set('mc_'+k, vals[k])); say(done(r, vals), 1); f.querySelectorAll('textarea').forEach(x => x.value = ''); }
-    else say(r.error || 'Something went wrong — please try again or call +91 6304877983', 0);
+    else say(r.error || 'Something went wrong — please try again or call +91 9948680017', 0);
   };
 }
 const idTxt = r => r.id ? ' Your ID: ' + r.id + ' (save it).' : '';
@@ -882,20 +887,22 @@ $('apStart').value = $('apStart').value || new Date().toISOString().slice(0,10);
 </script>
 <script>
 (()=>{const KEY='buildit.db',KS=['projects','tasks','logs','costs'];let db;
-try{db=JSON.parse(ls.get(KEY)||'{}')}catch(e){db={}} KS.forEach(k=>db[k]=db[k]||[]);
+try{db=JSON.parse(ls.get(KEY)||'{}')}catch(e){db={}} KS.forEach(k=>db[k]=db[k]||[]);db.del=db.del||{};KS.forEach(k=>db[k].forEach(x=>x.u=x.u||1));
+const kill=(k,x)=>{db.del[x.id]={k,u:Date.now()}};
 const today=()=>new Date().toLocaleDateString('en-CA'), pn=id=>(db.projects.find(p=>p.id===id)||{}).name||'';
 const sum=a=>a.reduce((s,c)=>s+(+c.amount||0),0);
-const save=()=>{ls.set(KEY,JSON.stringify(db));if(ls.get(KEY)!==JSON.stringify(db))toast('Could not save on this device');draw()};
-const add=(k,o)=>{db[k].unshift({id:Date.now().toString(36),...o});save()};
+const save=(local)=>{if(!local)setTimeout(queue,0);ls.set(KEY,JSON.stringify(db));if(ls.get(KEY)!==JSON.stringify(db))toast('Could not save on this device');draw()};
+const add=(k,o)=>{db[k].unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...o,u:Date.now()});save()};
 const row=(k,x,main,sub,extra='')=>`<div class="it"><div><b>${esc(main)}</b><small>${esc(sub)}</small>${extra}</div>${k==='tasks'?`<button data-done="${x.id}">${x.done?'Reopen':'Done'}</button>`:''}<button data-del="${k}:${x.id}" aria-label="Delete">✕</button></div>`;
 const view={
  projects:p=>{const t=db.tasks.filter(x=>x.pid===p.id),pc=t.length?Math.round(t.filter(x=>x.done).length/t.length*100):0,s=sum(db.costs.filter(c=>c.pid===p.id));return row('projects',p,p.name,[p.client,p.site,p.due&&'due '+fd(p.due)].filter(Boolean).join(', '),`<progress max="100" value="${pc}"></progress><small>${pc}% of tasks done. Spent ${inr(s)} of ${inr(p.budget)}${+p.budget&&s>+p.budget?' (over budget)':''}</small>`)},
- tasks:t=>row('tasks',t,(t.done?'✓ ':'')+t.name,[pn(t.pid),t.who,t.due&&'due '+fd(t.due)].filter(Boolean).join(', ')),
+ tasks:t=>{const s=sum(db.costs.filter(c=>c.tid===t.id));return row('tasks',t,(t.done?'✓ ':'')+t.name,[pn(t.pid),t.who,t.start&&'start '+fd(t.start),t.due&&'due '+fd(t.due),t.crit&&'critical',(t.budget||s)&&'spent '+inr(s)+' of '+inr(t.budget)+(s>(+t.budget||0)?' (over budget)':'')].filter(Boolean).join(', '))},
  logs:l=>row('logs',l,l.name,[fd(l.date),pn(l.pid),(l.workers||0)+' workers',l.weather,l.issue&&'Issue: '+l.issue].filter(Boolean).join(', ')),
- costs:c=>row('costs',c,inr(c.amount)+' · '+c.name,[fd(c.date),pn(c.pid),c.cat].filter(Boolean).join(', '))};
+ costs:c=>row('costs',c,inr(c.amount)+' · '+c.name,[fd(c.date),pn(c.pid),(db.tasks.find(t=>t.id===c.tid)||{}).name,c.cat].filter(Boolean).join(', '))};
 function draw(){
  KS.forEach(k=>$('L-'+k).innerHTML=db[k].map(view[k]).join('')||'<p class="mut" style="margin-bottom:14px">Nothing added yet.</p>');
  document.querySelectorAll('select[name=pid]').forEach(s=>{const v=s.value;s.innerHTML=db.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')||'<option value="">Add a project first</option>';if(pn(v))s.value=v});
+ fillTasks();fillPlan();
  const open=db.tasks.filter(t=>!t.done),late=open.filter(t=>t.due&&t.due<today());
  $('kpi').innerHTML=[['Projects',db.projects.length],['Open tasks',open.length],['Overdue',late.length],['Workers today',db.logs.filter(l=>l.date===today()).reduce((s,l)=>s+(+l.workers||0),0)],['Total spent',inr(sum(db.costs))]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('');
  $('dash').innerHTML=db.projects.length?'<h3>Projects at a glance</h3>'+db.projects.map(view.projects).join('').replace(/<button data-del.*?<\/button>/g,''):'<h3>Start with your first project</h3><button class="btn" data-go="projects">Add a project</button>';
@@ -903,16 +910,69 @@ function draw(){
 document.querySelectorAll('form[data-k]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const k=f.dataset.k,o=Object.fromEntries(new FormData(f));if(k!=='projects'&&!o.pid)return toast('Add a project first');add(k,o);f.reset();dates();draw();toast('Saved')}));
 const dates=()=>document.querySelectorAll('form[data-k] input[name=date]').forEach(i=>i.value=today());
 document.addEventListener('click',e=>{const d=e.target.closest('[data-del]'),n=e.target.closest('[data-done]');
- if(d){const[k,id]=d.dataset.del.split(':');if(!confirm(k==='projects'?'Delete this project with its tasks, logs and costs?':'Delete this entry?'))return;db[k]=db[k].filter(x=>x.id!==id);if(k==='projects')KS.slice(1).forEach(j=>db[j]=db[j].filter(x=>x.pid!==id));save()}
- if(n){const t=db.tasks.find(x=>x.id===n.dataset.done);t.done=!t.done;save()}
+ if(d){const[k,id]=d.dataset.del.split(':');if(!confirm(k==='projects'?'Delete this project with its tasks, logs and costs?':'Delete this entry?'))return;KS.forEach(j=>db[j]=db[j].filter(x=>{const gone=(j===k&&x.id===id)||(k==='projects'&&x.pid===id);if(gone)kill(j,x);return !gone}));save()}
+ if(n){const t=db.tasks.find(x=>x.id===n.dataset.done);t.done=!t.done;t.u=Date.now();save()}
  const s=e.target.closest('#side [data-p]');if(s)location.hash=s.dataset.p;
  if(e.target.closest('.menu'))document.body.classList.toggle('side');else if(s||e.target.id==='shade'||e.target.closest('#bar [data-p]'))document.body.classList.remove('side')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('side')});
 $('toProj').onclick=()=>{const c=window.cur;if(!c)return toast('Enter job sizes first');const name=prompt('Project name');if(name){add('projects',{name,budget:Math.round(c.grand)});location.hash='projects'}};
 $('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='buildit-backup-'+today()+'.json';a.click()};
-$('rs').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!KS.every(k=>Array.isArray(d[k])))throw 0;if(confirm('Replace the data on this device with this backup?')){db=d;save()}}catch(x){toast('Not a BuildIT backup file')}e.target.value=''};
-dates();draw();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+$('rs').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!KS.every(k=>Array.isArray(d[k])))throw 0;if(confirm('Replace your data with this backup? When signed in, this also replaces the cloud copy.')){const now=Date.now();d.del={...db.del};KS.forEach(k=>{const ids=new Set(d[k].map(x=>x.id));db[k].forEach(x=>{if(!ids.has(x.id))d.del[x.id]={k,u:now}});d[k].forEach(x=>{x.u=now;delete d.del[x.id]})});d.owner=db.owner;db=d;save()}}catch(x){toast('Not a BuildIT backup file')}e.target.value=''};
+
+/* ---- link costs to tasks ---- */
+const cf=document.querySelector('form[data-k=costs]');
+cf.querySelector('select[name=pid]').closest('.f').insertAdjacentHTML('afterend','<div class="f"><label>Task (optional)<select name="tid"></select></label></div>');
+function fillTasks(){const s=cf&&cf.elements.tid;if(!s)return;const v=s.value,pid=cf.elements.pid.value;s.innerHTML='<option value="">None</option>'+db.tasks.filter(t=>t.pid===pid).map(t=>`<option value="${t.id}">${esc(t.name)}</option>`).join('');s.value=v;if(s.selectedIndex<0)s.value=''}
+cf.elements.pid.addEventListener('change',fillTasks);
+
+/* ---- Auto Plan -> project tasks and budgets ---- */
+$('apRun').parentElement.insertAdjacentHTML('afterend','<div class="box" id="apSend" hidden><h3>Use this plan in a project</h3><div class="f"><label>Project<select id="apProj"></select></label></div><button class="btn" id="apApply" type="button">Create tasks and budgets</button></div>');
+function fillPlan(){const s=$('apProj');if(!s)return;const v=s.value;s.innerHTML='<option value="">+ New project</option>'+db.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');s.value=pn(v)?v:''}
+$('apRun').addEventListener('click',()=>{if(window.ap)$('apSend').hidden=false});
+function budgets({boq,acts}){const out={};boq.lines.forEach(l=>{const a=acts.filter(x=>x.boq.includes(l.code)),q=a.reduce((n,x)=>n+x.qty,0);let run=0,paid=0;a.forEach((x,i)=>{run+=q?x.qty/q:1/a.length;const to=i===a.length-1?l.amount:Math.round(l.amount*run);out[x.id]=(out[x.id]||0)+to-paid;paid=to})});return out}
+$('apApply').onclick=()=>{const P=window.ap;if(!P)return;let p=db.projects.find(x=>x.id===$('apProj').value);
+ if(p){if(!confirm('Set the budget and planned tasks of "'+p.name+'" from this plan?'))return}
+ else{const name=prompt('Project name');if(!name)return;add('projects',{name});p=db.projects[0]}
+ const now=Date.now(),b=budgets(P),day=n=>addWorkDays(P.start,Math.round(n),P.g.workDays).toLocaleDateString('en-CA'),keep=new Set();
+ Object.assign(p,{budget:P.boq.grand,due:day(P.sched.projDur),boq:P.boq.lines,u:now});
+ [...P.acts].sort((x,y)=>y.es-x.es).forEach(a=>{const id=p.id+'-'+a.id;keep.add(id);let t=db.tasks.find(x=>x.id===id);if(!t){t={id,pid:p.id,done:false};db.tasks.unshift(t);delete db.del[id]}Object.assign(t,{name:a.name,start:day(a.es),due:day(a.ef),budget:b[a.id]||0,crit:a.crit,plan:true,u:now})});
+ db.tasks=db.tasks.filter(t=>{if(t.pid!==p.id||!t.plan||keep.has(t.id))return true;if(db.costs.some(c=>c.tid===t.id)){t.budget=0;t.u=now;return true}kill('tasks',t);return false});
+ save();toast(keep.size+' tasks added with budgets');location.hash='projects'};
+
+/* ---- login and cloud sync (Supabase REST) ---- */
+let ses;try{ses=JSON.parse(ls.get('buildit.session')||'null')}catch(e){ses=null}
+let busy=false,again=false,timer;
+const say=m=>$('syncMsg').textContent=m;
+const setSes=x=>{ses=x;ls.set('buildit.session',JSON.stringify(x));ui()};
+function ui(){const on=!!SB_URL;$('auth').hidden=!on||!!ses;$('signed').hidden=!ses;say(!on?'Cloud sync is not set up yet. Data stays on this device.':ses?'Signed in as '+ses.email:'Sign in to sync across devices. Without it, data stays on this device.')}
+async function sb(path,body,token,prefer){const r=await fetch(SB_URL+path,{method:body?'POST':'GET',headers:{apikey:SB_KEY,'Content-Type':'application/json',...(token&&{Authorization:'Bearer '+token}),...(prefer&&{Prefer:prefer})},body:body&&JSON.stringify(body)});
+ const t=await r.text(),j=t?JSON.parse(t):null;if(!r.ok)throw Object.assign(new Error(j?.msg||j?.error_description||j?.message||'Error '+r.status),{status:r.status});return j}
+const session=j=>({token:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in-60)*1000,uid:j.user.id,email:j.user.email});
+async function sync(){if(!ses)return;if(busy){again=true;return}busy=true;const uid=ses.uid;
+ try{if(Date.now()>ses.exp){const j=await sb('/auth/v1/token?grant_type=refresh_token',{refresh_token:ses.refresh});if(!ses)return;setSes(session(j))}
+  say('Syncing…');const rows=[];for(let o=0;;){const page=await sb('/rest/v1/records?select=id,kind,data,u,deleted&order=id&limit=1000&offset='+o,null,ses.token);rows.push(...page);o+=page.length;if(!page.length)break}
+  if(!ses||ses.uid!==uid)return;
+  const seen={};rows.forEach(r=>{seen[r.id]=r.u;if(!KS.includes(r.kind))return;const i=db[r.kind].findIndex(x=>x.id===r.id),mine=i>=0?db[r.kind][i].u:db.del[r.id]?.u||0;if(r.u<=mine)return;
+   if(r.deleted){if(i>=0)db[r.kind].splice(i,1);db.del[r.id]={k:r.kind,u:r.u}}else{delete db.del[r.id];const x={...r.data,u:r.u};i>=0?db[r.kind][i]=x:db[r.kind].unshift(x)}});
+  save(true);
+  const out=[];KS.forEach(k=>db[k].forEach(x=>{if(!(seen[x.id]>=x.u))out.push({user_id:uid,id:x.id,kind:k,data:x,u:x.u,deleted:false})}));
+  Object.entries(db.del).forEach(([id,d])=>{if(!(seen[id]>=d.u))out.push({user_id:uid,id,kind:d.k,data:{},u:d.u,deleted:true})});
+  for(let i=0;i<out.length;i+=500)await sb('/rest/v1/records?on_conflict=user_id,id',out.slice(i,i+500),ses.token,'resolution=merge-duplicates,return=minimal');
+  say('Signed in as '+ses.email+'. Synced at '+new Date().toLocaleTimeString('en-IN'))}
+ catch(e){if(e.status===400||e.status===401){setSes(null);say('Please sign in again. Your data is still on this device.')}else say('Not synced: '+e.message+'. Changes are kept on this device.')}
+ finally{busy=false;if(again){again=false;queue()}}}
+function queue(){clearTimeout(timer);if(ses)timer=setTimeout(sync,1500)}
+$('auth').onsubmit=async e=>{e.preventDefault();const f=e.target,up=e.submitter?.value==='up',c={email:f.elements.email.value.trim(),password:f.elements.pw.value};say('Please wait…');
+ try{const j=await sb(up?'/auth/v1/signup':'/auth/v1/token?grant_type=password',c);if(!j.access_token)return say('Check your email to confirm the account, then sign in.');
+  const has=KS.some(k=>db[k].length);
+  if(db.owner&&db.owner!==j.user.id){if(has&&!confirm('This device holds another account\'s data. Remove it and continue? Download a backup first if it was not synced.'))return ui();db={del:{}};KS.forEach(k=>db[k]=[])}
+  else if(!db.owner&&has&&!confirm('Upload the data on this device to '+c.email+'?'))return ui();
+  db.owner=j.user.id;save(true);f.reset();setSes(session(j));sync()}catch(x){say(x.message)}};
+$('syncNow').onclick=sync;
+$('signOut').onclick=()=>{if(confirm('Sign out? Data stays on this device.'))setSes(null)};
+addEventListener('online',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+ui();dates();draw();sync();
+if('serviceWorker'  in navigator)navigator.serviceWorker.register('sw.js');
 })();
 </script>
 </body>
