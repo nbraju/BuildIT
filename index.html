@@ -4,12 +4,12 @@
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3486307404832528" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BuildIT – Construction Planning & Management App</title>
-<meta property="og:type" content="website"><meta property="og:url" content="https://nbraju.github.io/BuildIT/">
-<meta property="og:title" content="BuildIT – Construction Planning & Management App"><meta property="og:description" content="Draft a BOQ and CPM/PERT schedule, set task budgets, and track site progress and costs.">
-<meta property="og:image" content="https://nbraju.github.io/BuildIT/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<title>BuilderApp – Construction Planning & Management App</title>
+<meta property="og:type" content="website"><meta property="og:url" content="https://nbraju.github.io/BuilderApp/">
+<meta property="og:title" content="BuilderApp – Construction Planning & Management App"><meta property="og:description" content="Draft a BOQ and CPM/PERT schedule, set task budgets, and track site progress and costs.">
+<meta property="og:image" content="https://nbraju.github.io/BuilderApp/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="BuildIT: manage construction projects, tasks, site logs and costs, with centring estimates, planning and vendor directory."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="description" content="BuilderApp: manage construction projects, tasks, site logs and costs, with centring estimates, planning and vendor directory."><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
 <meta name="theme-color" content="#16222d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8590c'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='9' cy='9' r='2.4'/%3E%3Ccircle cx='16' cy='9' r='2.4'/%3E%3Ccircle cx='23' cy='9' r='2.4'/%3E%3Ccircle cx='9' cy='16' r='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.4'/%3E%3Ccircle cx='23' cy='16' r='2.4'/%3E%3Crect x='6' y='23' width='20' height='3' rx='1.5'/%3E%3C/g%3E%3C/svg%3E">
@@ -161,6 +161,10 @@ nav button[data-p="autoplan"]{--t:#a16207}
 .gtrack{position:relative;height:14px;background:#eef1ec;border-radius:4px;overflow:hidden}
 .gtrack i{position:absolute;top:2px;bottom:2px;background:var(--c3);border-radius:3px}
 .gtrack i.crit{background:var(--o)}
+.hbtns{display:flex;flex-wrap:wrap;gap:8px}.hbtns .btn{flex:1 1 140px;width:auto}.hbtns [hidden]{display:none}
+#side #mp{background:var(--o);color:#fff;justify-content:center;width:100%;flex:none}#side #mp:hover{background:var(--od)}
+#side .sub{display:flex;flex-direction:column;margin-left:18px;padding-left:6px;border-left:2px solid var(--o)}
+dialog{border:0;border-radius:12px;padding:18px;width:min(92vw,380px)}dialog::backdrop{background:#0008}
 </style>
 <style>
 :where(#nav,#bar) button{--t:#e8590c}
@@ -178,6 +182,8 @@ progress{width:100%;accent-color:var(--o)}.rs{display:grid;place-items:center}#m
 @media(min-width:1000px){body{padding-left:220px}}
 @media(max-width:999px){#side{transform:translateX(-100%);visibility:hidden;transition:.2s}body.side #side{transform:none;visibility:visible}body.side #shade{position:fixed;inset:0;background:#0006;z-index:75}.menu{display:inline-flex;margin-left:auto;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:700 .85rem Inter,sans-serif}}
 @media(max-width:820px){#bar{grid-template-columns:repeat(5,1fr)}#bar .menu{flex-direction:column;align-items:center;border:0;background:none;margin:0;padding:7px 0;font-size:.58rem}.hd .menu{display:none}}
+#side .grp{display:flex;justify-content:space-between;color:var(--mut)}#side .grp::after{content:"▾"}#side .grp[aria-expanded=false]::after{content:"▸"}#side .sub[hidden],#g-net[hidden]{display:none}#g-net{display:flex;flex-direction:column}
+abbr[data-x]{text-decoration:underline dotted;cursor:help}#tip{position:fixed;z-index:200;max-width:260px;background:var(--ink);color:#fff;font:500 .8rem/1.4 Inter,sans-serif;padding:8px 10px;border-radius:8px;pointer-events:none}#tip[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -192,18 +198,18 @@ progress{width:100%;accent-color:var(--o)}.rs{display:grid;place-items:center}#m
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M9 8h6M9 12h6"/></symbol>
 </defs></svg>
 <header><div class="hd">
-  <div class="logo"><span class="mark"><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/><rect x="4" y="17" width="16" height="2.6" rx="1.3"/></svg></span>BuildIT</div>
+  <div class="logo"><span class="mark"><svg class="ic" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><circle cx="6" cy="6" r="1.8"/><circle cx="12" cy="6" r="1.8"/><circle cx="18" cy="6" r="1.8"/><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/><rect x="4" y="17" width="16" height="2.6" rx="1.3"/></svg></span>BuilderApp</div>
   <span class="pill" id="pill">Offline rates</span>
   <nav id="nav"><button data-p="home"><svg class="ic"><use href="#i-home"/></svg>Home</button><button data-p="autoplan"><svg class="ic"><use href="#i-list"/></svg>Auto Plan</button><button data-p="guide"><svg class="ic"><use href="#i-book"/></svg>Guide</button><button data-p="contact"><svg class="ic"><use href="#i-phone"/></svg>Contact</button></nav><button type="button" class="menu" aria-controls="side">☰ Menu</button>
 </div></header>
-<nav id="bar"><button data-p="home"><svg class="ic"><use href="#i-home"/></svg>Home</button><button data-p="autoplan"><svg class="ic"><use href="#i-list"/></svg>Auto Plan</button><button data-p="guide"><svg class="ic"><use href="#i-book"/></svg>Guide</button><button data-p="contact"><svg class="ic"><use href="#i-phone"/></svg>Contact</button><button type="button" class="menu" aria-controls="side"><b>☰</b>Menu</button></nav><nav id="side" aria-label="Tools"><h4>Manage Projects</h4><button data-p="dashboard"><svg class="ic"><use href="#i-home"/></svg>Dashboard</button><button data-p="projects"><svg class="ic"><use href="#i-build"/></svg>Projects</button><button data-p="log"><svg class="ic"><use href="#i-book"/></svg>Site log</button><button data-p="costs"><svg class="ic"><use href="#i-list"/></svg>Costs</button><button data-p="hub">Site manager</button><h4>Estimate</h4><button data-p="centring"><svg class="ic"><use href="#i-box"/></svg>Centring</button><h4>Network</h4><button data-p="mestri"><svg class="ic"><use href="#i-hat"/></svg>Mestris</button><button data-p="supplier"><svg class="ic"><use href="#i-box"/></svg>Suppliers</button><button data-p="builders"><svg class="ic"><use href="#i-build"/></svg>Builders</button></nav><div id="shade"></div>
+<nav id="bar"><button data-p="home"><svg class="ic"><use href="#i-home"/></svg>Home</button><button data-p="autoplan"><svg class="ic"><use href="#i-list"/></svg>Auto Plan</button><button data-p="guide"><svg class="ic"><use href="#i-book"/></svg>Guide</button><button data-p="contact"><svg class="ic"><use href="#i-phone"/></svg>Contact</button><button type="button" class="menu" aria-controls="side"><b>☰</b>Menu</button></nav><nav id="side" aria-label="Tools"><button class="btn" id="mp" data-p="dashboard">Manage Projects</button><button data-p="dashboard"><svg class="ic"><use href="#i-home"/></svg>Dashboard</button><button data-p="projects"><svg class="ic"><use href="#i-build"/></svg>Projects</button><button type="button" class="grp" data-grp="proj">Project tools</button><div class="sub" id="g-proj"><button data-p="log"><svg class="ic"><use href="#i-book"/></svg>Site log</button><button data-p="costs"><svg class="ic"><use href="#i-list"/></svg>Costs</button><button data-p="hub">Site manager</button><button data-p="centring"><svg class="ic"><use href="#i-box"/></svg>Centring</button></div><button type="button" class="grp" data-grp="net">Network</button><div id="g-net"><button data-p="mestri"><svg class="ic"><use href="#i-hat"/></svg>Mestris/Contractors</button><button data-p="supplier"><svg class="ic"><use href="#i-box"/></svg>Suppliers</button><button data-p="builders"><svg class="ic"><use href="#i-build"/></svg>Builders</button></div></nav><div id="shade"></div>
 <button id="mini" type="button"><span>Estimate · view breakdown</span><b id="miniTotal">₹ —</b></button>
 
 <main>
-<section id="home" class="page"><div class="promo"><h1>Automated construction budgets, schedules &  Planning</h1><p>Enter your building details once. Auto Plan drafts the quantities, the schedule and the delay risk in seconds.</p><button class="btn" data-go="autoplan">Try Auto Plan</button></div><h2>What Auto Plan gives you</h2><div class="net"><div class="card"><h4>Bill of Quantities</h4><p>Earthwork, concrete, steel, centring, masonry and finishes, priced item by item.</p></div><div class="card"><h4>CPM schedule</h4><p>A Gantt chart that shows which activities are critical and set your finish date.</p></div><div class="card"><h4>PERT risk dates</h4><p>500 simulation runs give P50, P80 and P90 completion dates.</p></div><div class="card"><h4>Resource view</h4><p>See how many activities run at the same time and plan crews around the peaks.</p></div></div><div class="box" style="margin-top:18px"><h3 style="margin-top:0">Why it helps</h3><ul style="padding-left:20px"><li>Quote clients with an itemised estimate instead of a rough guess.</li><li>Order material and book mestris before the work needs them.</li><li>Promise a handover date with a buffer for delays.</li><li>Download the results to share with your team.</li></ul><p class="mut">Results are planning estimates. Confirm quantities, rates and structural details with your engineer.</p></div></section>
-<section id="dashboard" class="page"><h2>Dashboard</h2><div id="kpi" class="kpi"></div><div class="box" id="dash"></div><div class="btns"><button class="btn ghost" id="bk">Download backup</button><label class="btn ghost rs">Restore backup<input type="file" id="rs" accept=".json" hidden></label></div><div class="box" id="acct"><h3>Account &amp; cloud sync</h3><p class="mut" id="syncMsg"></p>
-<form id="auth"><div class="row"><div class="f"><label>Email<input name="email" type="email" required autocomplete="username"></label></div><div class="f"><label>Password<input name="pw" type="password" required minlength="8" autocomplete="current-password"></label></div></div><div class="btns"><button class="btn" value="in">Sign in</button><button class="btn ghost" value="up">Create account</button></div></form>
-<div class="btns" id="signed" hidden><button class="btn ghost" id="syncNow" type="button">Sync now</button><button class="btn ghost" id="signOut" type="button">Sign out</button></div></div></section><section id="projects" class="page"><h2>Projects</h2><div id="L-projects"></div><form class="box" data-k="projects"><h3>New project</h3><div class="row"><div class="f"><label>Project name<input name="name" type="text" required></label></div><div class="f"><label>Client<input name="client" type="text" ></label></div><div class="f"><label>Site location<input name="site" type="text" ></label></div><div class="f"><label>Budget (₹)<input name="budget" type="number" min="0"></label></div><div class="f"><label>Due date<input name="due" type="date" ></label></div></div><button class="btn">Add project</button></form><form class="box" data-k="tasks"><h3>New task</h3><div class="row"><div class="f"><label>Project<select name="pid"></select></label></div><div class="f"><label>Task<input name="name" type="text" required></label></div><div class="f"><label>Assigned to<input name="who" type="text" ></label></div><div class="f"><label>Due date<input name="due" type="date" ></label></div></div><button class="btn">Add task</button></form><div id="L-tasks"></div></section><section id="log" class="page"><h2>Daily site log</h2><form class="box" data-k="logs"><h3>New entry</h3><div class="row"><div class="f"><label>Project<select name="pid"></select></label></div><div class="f"><label>Date<input name="date" type="date" required></label></div><div class="f"><label>Workers on site<input name="workers" type="number" min="0"></label></div><div class="f"><label>Weather<select name="weather"><option>Clear</option><option>Cloudy</option><option>Rain</option><option>Extreme heat</option></select></label></div><div class="f"><label>Work done<input name="name" type="text" required></label></div><div class="f"><label>Delays or issues<input name="issue" type="text" ></label></div></div><button class="btn">Save entry</button></form><div id="L-logs"></div></section><section id="hub" class="page"><div class="wrap" style="padding:16px"><h2>Site manager</h2><select id="hp"></select><div id="hb"></div></div></section>
+<section id="home" class="page"><div class="promo"><h1>Automated construction budgets, schedules &  Planning</h1><p>Enter your building details once. Auto Plan drafts the quantities, the schedule and the delay risk in seconds.</p><div class="hbtns"><button class="btn" data-go="autoplan">Try Auto Plan</button><button type="button" class="btn" id="hIn">Sign in</button><button type="button" class="btn" id="hUp">Create account</button></div></div><h2>What Auto Plan gives you</h2><div class="net"><div class="card"><h4>Bill of Quantities</h4><p>Earthwork, concrete, steel, centring, masonry and finishes, priced item by item.</p></div><div class="card"><h4>CPM schedule</h4><p>A Gantt chart that shows which activities are critical and set your finish date.</p></div><div class="card"><h4>PERT risk dates</h4><p>500 simulation runs give P50, P80 and P90 completion dates.</p></div><div class="card"><h4>Resource view</h4><p>See how many activities run at the same time and plan crews around the peaks.</p></div></div><div class="box" style="margin-top:18px"><h3 style="margin-top:0">Why it helps</h3><ul style="padding-left:20px"><li>Quote clients with an itemised estimate instead of a rough guess.</li><li>Order material and book mestris/contractors before the work needs them.</li><li>Promise a handover date with a buffer for delays.</li><li>Download the results to share with your team.</li></ul><p class="mut">Results are planning estimates. Confirm quantities, rates and structural details with your engineer.</p></div></section>
+<section id="dashboard" class="page"><h2>Dashboard</h2><div id="kpi" class="kpi"></div><div class="box" id="dash"></div><div class="box" id="acct"><h3>Account &amp; cloud sync</h3><p class="mut" id="syncMsg"></p>
+<form id="auth"><div class="row"><div class="f"><label>Email or mobile number<input name="email" type="text" required autocomplete="username" placeholder="name@mail.com or 10-digit mobile"></label></div><div class="f"><label>Password<input name="pw" type="password" required minlength="8" autocomplete="current-password"></label></div></div><div class="btns"><button class="btn" value="in">Sign in</button><button class="btn ghost" value="up">Create account</button></div></form>
+<div class="btns" id="signed" hidden><button class="btn ghost" id="syncNow" type="button">Sync now</button><button class="btn ghost" id="signOut" type="button">Sign out</button></div></div><div class="btns"><button class="btn ghost" id="bk">Download backup</button><label class="btn ghost rs">Restore backup<input type="file" id="rs" accept=".json" hidden></label></div></section><section id="projects" class="page"><h2>Projects</h2><div id="L-projects"></div><form class="box" data-k="projects"><h3>New project</h3><div class="row"><div class="f"><label>Project name<input name="name" type="text" required></label></div><div class="f"><label>Client<input name="client" type="text" ></label></div><div class="f"><label>Site location<input name="site" type="text" ></label></div><div class="f"><label>Budget (₹)<input name="budget" type="number" min="0"></label></div><div class="f"><label>My role<select name="role"></select></label></div><div class="f"><label>Map location (optional)<input name="geo" placeholder="lat, lng or Google Maps link"></label><button type="button" class="b" id="geoNow">Use my current location</button> <a href="https://www.google.com/maps" target="_blank" rel="noopener">Open Google Maps</a></div><div class="f"><label>Due date<input name="due" type="date" ></label></div></div><button class="btn">Add project</button></form><form class="box" data-k="tasks"><h3>New task</h3><div class="row"><div class="f"><label>Project<select name="pid"></select></label></div><div class="f"><label>Task<input name="name" type="text" required></label></div><div class="f"><label>Assigned to<input name="who" type="text" ></label></div><div class="f"><label>Due date<input name="due" type="date" ></label></div></div><button class="btn">Add task</button></form><div id="L-tasks"></div></section><section id="log" class="page"><h2>Daily site log</h2><form class="box" data-k="logs"><h3>New entry</h3><div class="row"><div class="f"><label>Project<select name="pid"></select></label></div><div class="f"><label>Date<input name="date" type="date" required></label></div><div class="f"><label>Workers on site<input name="workers" type="number" min="0"></label></div><div class="f"><label>Weather<select name="weather"><option>Clear</option><option>Cloudy</option><option>Rain</option><option>Extreme heat</option></select></label></div><div class="f"><label>Work done<input name="name" type="text" required></label></div><div class="f"><label>Delays or issues<input name="issue" type="text" ></label></div></div><button class="btn">Save entry</button></form><div id="L-logs"></div></section><section id="hub" class="page"><div class="wrap" style="padding:16px"><h2>Site manager</h2><select id="hp"></select><div id="hb"></div></div></section>
 <section id="costs" class="page"><h2>Costs</h2><form class="box" data-k="costs"><h3>New expense</h3><div class="row"><div class="f"><label>Project<select name="pid"></select></label></div><div class="f"><label>Date<input name="date" type="date" required></label></div><div class="f"><label>Category<select name="cat"><option>Material</option><option>Labour</option><option>Equipment hire</option><option>Subcontract</option><option>Other</option></select></label></div><div class="f"><label>Description<input name="name" type="text" required></label></div><div class="f"><label>Amount (₹)<input name="amount" type="number" required min="0"></label></div></div><button class="btn">Add expense</button></form><div id="L-costs"></div></section>
 
 <section id="centring" class="page">
@@ -245,12 +251,12 @@ progress{width:100%;accent-color:var(--o)}.rs{display:grid;place-items:center}#m
       </div>
     </aside>
   </div>
-  <div class="box"><h2>Mestris, suppliers and projects</h2><p class="sub">Everyone has their own sign-up and listing.</p>
+  <div class="box"><h2>Mestris/Contractors, suppliers and projects</h2><p class="sub">Everyone has their own sign-up and listing.</p>
     <div class="net">
-      <div class="card"><span class="ibox"><svg class="ic"><use href="#i-hat"/></svg></span><h4>Find a mestri</h4><p>Verified centring contractors</p><div class="acts"><button class="b q" data-go="mestri:mfind">Browse</button></div></div>
-      <div class="card"><span class="ibox"><svg class="ic"><use href="#i-list"/></svg></span><h4>Open projects</h4><p>Mestris: see jobs and send quotes</p><div class="acts"><button class="b q" data-go="mestri:mboard">View jobs</button></div></div>
+      <div class="card"><span class="ibox"><svg class="ic"><use href="#i-hat"/></svg></span><h4>Find a mestri/contractor</h4><p>Verified centring contractors</p><div class="acts"><button class="b q" data-go="mestri:mfind">Browse</button></div></div>
+      <div class="card"><span class="ibox"><svg class="ic"><use href="#i-list"/></svg></span><h4>Open projects</h4><p>Mestris/Contractors: see jobs and send quotes</p><div class="acts"><button class="b q" data-go="mestri:mboard">View jobs</button></div></div>
       <div class="card"><span class="ibox"><svg class="ic"><use href="#i-box"/></svg></span><h4>Hire material</h4><p>Plates, props, jacks on rent</p><div class="acts"><button class="b q" data-go="supplier:sfind">Browse</button></div></div>
-      <div class="card"><span class="ibox"><svg class="ic"><use href="#i-plus"/></svg></span><h4>Post a project</h4><p>Get quotes from mestris</p><div class="acts"><button class="b q" data-go="builders:bpost">Post free</button></div></div>
+      <div class="card"><span class="ibox"><svg class="ic"><use href="#i-plus"/></svg></span><h4>Post a project</h4><p>Get quotes from mestris/contractors</p><div class="acts"><button class="b q" data-go="builders:bpost">Post free</button></div></div>
     </div></div>
 </section>
 
@@ -292,18 +298,18 @@ progress{width:100%;accent-color:var(--o)}.rs{display:grid;place-items:center}#m
 </section>
 
 <section id="mestri" class="page">
-  <h2>Mestri hub</h2><p class="sub">Get listed, see open projects, and send quotes to builders.</p>
-  <div class="tabs"><button data-tab="mfind" class="on">Find mestris</button><button data-tab="mboard">Open projects</button><button data-tab="mreg">Register / get listed</button></div>
+  <h2>Mestri/Contractor hub</h2><p class="sub">Get listed, see open projects, and send quotes to builders.</p>
+  <div class="tabs"><button data-tab="mfind" class="on">Find mestris/contractors</button><button data-tab="mboard">Open projects</button><button data-tab="mreg">Register / get listed</button></div>
   <div class="panel on box" id="mfind"><input id="mSearch" placeholder="Search by name, zone or skill…"><div class="dir" id="mDir"></div></div>
   <div class="panel box" id="mboard">
-    <div class="f"><label>Your registered mestri mobile (unlocks builder contacts &amp; quoting)</label><input id="boardPhone" type="tel" inputmode="numeric" placeholder="10-digit mobile"></div>
+    <div class="f"><label>Your registered mestri/contractor mobile (unlocks builder contacts &amp; quoting)</label><input id="boardPhone" type="tel" inputmode="numeric" placeholder="10-digit mobile"></div>
     <button class="btn dark" id="boardGo">Show projects</button><div id="board" class="dir" style="display:block"></div>
   </div>
-  <div class="panel box" id="mreg"><h3 style="margin-top:0">Register as a mestri — free</h3><p class="mut" style="margin-bottom:14px">We verify your profile, then list you. You can quote on projects once listed.</p><form id="f-mreg" novalidate></form></div>
+  <div class="panel box" id="mreg"><h3 style="margin-top:0">Register as a mestri/contractor — free</h3><p class="mut" style="margin-bottom:14px">We verify your profile, then list you. You can quote on projects once listed.</p><form id="f-mreg" novalidate></form></div>
 </section>
 
 <section id="supplier" class="page">
-  <h2>Suppliers network</h2><p class="sub">List plates, props, U-jacks and runners. Mestris and builders call you directly.</p>
+  <h2>Suppliers network</h2><p class="sub">List plates, props, U-jacks and runners. Mestris/Contractors and builders call you directly.</p>
   <div class="tabs"><button data-tab="sfind" class="on">Find suppliers</button><button data-tab="sreg">Register</button><button data-tab="sstock">Manage my stock</button></div>
   <div class="panel on" id="sfind">
     <div class="box"><h3 style="margin-top:0">Hot hire items</h3>
@@ -318,7 +324,7 @@ progress{width:100%;accent-color:var(--o)}.rs{display:grid;place-items:center}#m
 </section>
 
 <section id="builders" class="page">
-  <h2>Builders &amp; developers</h2><p class="sub">Post your project once and mestris send you quotes. Check them anytime with your mobile number.</p>
+  <h2>Builders &amp; developers</h2><p class="sub">Post your project once and mestris/contractors send you quotes. Check them anytime with your mobile number.</p>
   <div class="tabs"><button data-tab="bpost" class="on">Post a project</button><button data-tab="bmine">My projects &amp; quotes</button></div>
   <div class="panel on box" id="bpost"><button class="btn ghost" id="fillCalc" style="margin-bottom:14px">📐 Fill sizes from the calculator</button><form id="f-post" novalidate></form></div>
   <div class="panel box" id="bmine">
@@ -329,17 +335,17 @@ progress{width:100%;accent-color:var(--o)}.rs{display:grid;place-items:center}#m
 
 <section id="contact" class="page">
   <h2>Get in touch</h2><p class="sub">Call, email or send a message — we reply fast.</p>
-  <div class="grid2"><div class="box"><p><b>Hyderabad office</b><br>BuildIT, Hitech City, Hyderabad 500081</p>
+  <div class="grid2"><div class="box"><p><b>Hyderabad office</b><br>BuilderApp, Hitech City, Hyderabad 500081</p>
     <p style="margin-top:12px"><b>Helpline</b> <a href="tel:+919948680017">+91 9948680017</a> (Mon–Sat 9–7)</p><p><b>Email</b> nbraju@hotmail.com</p>
     <p class="mut" style="margin-top:14px">We use your phone number only to contact you about your enquiry or listing.</p></div>
     <div class="box"><h3 style="margin-top:0">Quick message</h3><form id="f-contact" novalidate></form></div></div>
 </section>
 
 <section id="guide" class="page">
-  <h2>Guide</h2><p class="sub">Simple site rules for mestris, workers, engineers, builders and material suppliers. Safe, strong, on-time slabs.</p>
-  <div class="tabs"><button data-tab="gall" class="on">Golden rules</button><button data-tab="gwork">Mestri &amp; workers</button><button data-tab="geng">Engineers</button><button data-tab="gbuild">Builders</button><button data-tab="gsup">Suppliers</button><button data-tab="gtime">Stripping time</button><button data-tab="gfix">Defects</button><button data-tab="guse">Using BuildIT</button></div>
+  <h2>Guide</h2><p class="sub">Simple site rules for mestris/contractors, workers, engineers, builders and material suppliers. Safe, strong, on-time slabs.</p>
+  <div class="tabs"><button data-tab="gall" class="on">Golden rules</button><button data-tab="gwork">Mestri/Contractor &amp; workers</button><button data-tab="geng">Engineers</button><button data-tab="gbuild">Builders</button><button data-tab="gsup">Suppliers</button><button data-tab="gtime">Stripping time</button><button data-tab="gfix">Defects</button><button data-tab="guse">Using BuilderApp</button></div>
   <div class="panel on box" id="gall"><h3 style="margin-top:0">The 8 golden rules of centring</h3><div class="rule"><div><b>1. Design before you erect</b>Every slab, beam and cantilever needs a prop layout from the engineer or a supplier load chart. Never decide spacing by eye.</div><div><b>2. Foundation of the falsework</b>Props are only as strong as the ground or slab they stand on. Use sole plates; never bricks, loose wood or soft soil.</div><div><b>3. Plumb and braced</b>Props vertical, extensions limited, horizontal ties and diagonal bracing fitted. A leaning prop carries a fraction of its load.</div><div><b>4. Tight, clean, oiled</b>Tight joints, no gaps. Clean and oil plates before every use. Leaks cause honeycombing and rust stains.</div><div><b>5. Check before the pour</b>Signed pre-pour checklist: level, line, props, steel cover, cut-outs, sleeves, edge protection. No signature, no concrete.</div><div><b>6. Watch during the pour</b>One trained person stands below with spare props and a mallet. Any sag, bulge or noise: stop and fix.</div><div><b>7. Strip by time and strength</b>Follow the stripping table. Never remove soffit props early to save hire days. Re-prop where required.</div><div><b>8. Safety is part of the job</b>Helmet, shoes, harness at edges, guard-rails, lighting. Nobody under a pour or a stripping zone.</div></div><div class="warnb"><b>Note:</b> This guide gives general good practice based on IS 456:2000 (cl. 11, formwork), IS 14687:1999 (falsework), IS 4014 and IS 3696 (scaffolds), IS 7969 (site safety) and IS 4990 (plywood). It does not replace the structural engineer's drawings or the project specification. If they differ, follow the engineer.</div></div>
-  <div class="panel box" id="gwork"><h3 style="margin-top:0">Mestri and workers</h3><div class="rule"><div><b>Before you start</b>Walk the site, read the prop layout and check the ground. Count plates, props, jacks and runners, and reject bent or cracked pieces.</div><div><b>Erecting</b>Set sole plates, keep props plumb, fix ties and bracing as you go. Use proper pins, never loose rod pieces.</div><div><b>Before the pour</b>Check level, line, joints, oil and cover blocks. Get the engineer’s or supervisor’s sign-off.</div><div><b>During the pour</b>Spread concrete evenly and avoid heaps. Keep one person below watching, never under the area being poured.</div><div><b>Stripping</b>Strip only when told, in the planned order. Lower plates, do not drop them. Remove nails, clean and stack.</div><div><b>Personal safety</b>Helmet, shoes, gloves and a harness at edges. Do not work alone at height.</div></div></div>
+  <div class="panel box" id="gwork"><h3 style="margin-top:0">Mestri/Contractor and workers</h3><div class="rule"><div><b>Before you start</b>Walk the site, read the prop layout and check the ground. Count plates, props, jacks and runners, and reject bent or cracked pieces.</div><div><b>Erecting</b>Set sole plates, keep props plumb, fix ties and bracing as you go. Use proper pins, never loose rod pieces.</div><div><b>Before the pour</b>Check level, line, joints, oil and cover blocks. Get the engineer’s or supervisor’s sign-off.</div><div><b>During the pour</b>Spread concrete evenly and avoid heaps. Keep one person below watching, never under the area being poured.</div><div><b>Stripping</b>Strip only when told, in the planned order. Lower plates, do not drop them. Remove nails, clean and stack.</div><div><b>Personal safety</b>Helmet, shoes, gloves and a harness at edges. Do not work alone at height.</div></div></div>
   <div class="panel box" id="geng"><h3 style="margin-top:0">Engineers</h3><div class="rule"><div><b>Design</b>Issue prop spacing, beam side support and cantilever details for loads from wet concrete, workers, equipment and impact.</div><div><b>Drawings</b>Confirm member sizes, spans, camber where needed, openings and construction joints before erection.</div><div><b>Inspection</b>Inspect falsework, reinforcement, cover and embedded services, then record written approval to pour.</div><div><b>Concrete</b>Check mix, slump and delivery. Take cube samples and plan curing.</div><div><b>Removal</b>Approve stripping and re-propping by age and cube strength, especially for cantilevers and heavily loaded slabs.</div></div></div>
   <div class="panel box" id="gbuild"><h3 style="margin-top:0">Builders and owners</h3><div class="rule"><div><b>Hire the right team</b>Ask for past work, gang size and who supervises. Agree the rate, scope and what is excluded in writing.</div><div><b>Plan material</b>Book plates and props early and include stripping days in the hire period.</div><div><b>Keep site ready</b>Firm ground, clear access, water, power, lighting and dry storage.</div><div><b>Do not rush</b>Removing props early to save rent can crack or collapse a slab.</div><div><b>Record</b>Use Site log and Costs every day, and keep approvals and bills.</div></div></div>
   <div class="panel box" id="gsup"><h3 style="margin-top:0">Material suppliers</h3><div class="rule"><div><b>Supply sound material</b>Reject rusted-through, bent or cracked props and plates. Check threads, pins and base plates.</div><div><b>State the capacity</b>Give a load chart for each prop type and height.</div><div><b>Delivery record</b>Count and sign at delivery and return, noting damage, so disputes are avoided.</div><div><b>Clear terms</b>State daily rent, minimum period, transport, deposit and damage charges up front.</div><div><b>Keep stock current</b>Update rent and available quantity in the Suppliers tab.</div></div></div>
@@ -358,11 +364,11 @@ progress{width:100%;accent-color:var(--o)}.rs{display:grid;place-items:center}#m
   <div class="f"><label>Cement</label><select id="gC"><option value="1">OPC</option><option value="1.5">PPC / PSC / fly-ash (×1.5, conservative)</option></select></div>
   <div class="f"><label>Date of pour</label><input type="date" id="gD"></div></div>
   <div id="gOut" class="msg ok">Choose the date of the pour.</div></div>
-  <div class="panel box" id="guse"><h3 style="margin-top:0">Using BuildIT</h3><div class="rule"><div><b>1. Size the job</b>Open Centring and enter slab area, beam length, columns, hire days, zone and project type.</div><div><b>2. Run Auto Plan</b>Add floors and member sizes, then generate quantities, schedule and risk dates.</div><div><b>3. Create a project</b>Save the centring estimate as a budget, or add one in Projects. The centring estimate is not the full building cost.</div><div><b>4. Track daily</b>Add tasks, site log entries and expenses. The Dashboard shows overdue tasks and spend.</div><div><b>5. Back up</b>Sign in to sync. Use Download backup on the Dashboard regularly.</div><div><b>P50, P80, P90</b>The chance of finishing by that date is 50%, 80% or 90% in the simulation.</div><div><b>Critical activity</b>A delay in it delays the whole project.</div></div><div class="warnb">Estimates are for planning. Confirm quantities and rates with your engineer.</div></div>
+  <div class="panel box" id="guse"><h3 style="margin-top:0">Using BuilderApp</h3><div class="rule"><div><b>1. Size the job</b>Open Centring and enter slab area, beam length, columns, hire days, zone and project type.</div><div><b>2. Run Auto Plan</b>Add floors and member sizes, then generate quantities, schedule and risk dates.</div><div><b>3. Create a project</b>Save the centring estimate as a budget, or add one in Projects. The centring estimate is not the full building cost.</div><div><b>4. Track daily</b>Add tasks, site log entries and expenses. The Dashboard shows overdue tasks and spend.</div><div><b>5. Back up</b>Sign in to sync. Use Download backup on the Dashboard regularly.</div><div><b>P50, P80, P90</b>The chance of finishing by that date is 50%, 80% or 90% in the simulation.</div><div><b>Critical activity</b>A delay in it delays the whole project.</div></div><div class="warnb">Estimates are for planning. Confirm quantities and rates with your engineer.</div></div>
   <div class="panel box" id="gfix"><h3 style="margin-top:0">Common defects, causes and prevention</h3><div class="tw"><table><tr><th>Defect</th><th>Typical cause</th><th>Prevention</th></tr><tr><td><b>Honeycombing</b></td><td>Grout leakage at joints, poor vibration, congested steel</td><td>Seal joints, check plates, vibrate in layers, use proper cover blocks</td></tr><tr><td><b>Bulging sides / blow-out</b></td><td>Weak clamps, fast pour, high slump, wet pressure</td><td>Add clamps and ties, limit rate of lift, control slump, brace columns</td></tr><tr><td><b>Slab sag / deflection</b></td><td>Wide prop spacing, early stripping, loose props or soft ground</td><td>Follow the grid, add sole plates, strip on time, re-prop as required</td></tr><tr><td><b>Cracks near props or beams</b></td><td>Props moved during the pour, removal too early, shrinkage</td><td>Do not disturb props, cure, and follow stripping times</td></tr><tr><td><b>Column out of plumb</b></td><td>Weak bracing, loose clamps, unchecked plumb after pour starts</td><td>Fix 2 inclined props, check plumb before and during the pour</td></tr><tr><td><b>Rust stains, dark patches</b></td><td>Excess or poor-quality oil, rusty plates, wet steel stored on plates</td><td>Clean plates, use a thin release agent coat, store plates dry</td></tr><tr><td><b>Uneven soffit / steps between plates</b></td><td>Joints not flush, wrong fixing of the plate pattern, poor levelling</td><td>Level the runners, check with a straight edge, fix plates tight</td></tr><tr><td><b>Props sinking / tilting</b></td><td>Soft or wet soil, no sole plate, slab below not propped</td><td>Compact and drain the ground, use sole plates, align upper and lower props</td></tr></table></div><div class="warnb"><b>Stop-work signs:</b> props leaning or sinking, plates bulging, grout streaming out, cracking sounds, or sagging soffit during the pour. Stop, clear the area below, and call the engineer.</div></div>
 </section>
 </main>
-<footer>© 2026 BuildIT — construction management</footer>
+<footer>© 2026 BuilderApp — construction management</footer>
 <div id="toast"></div>
 
 <script>
@@ -437,7 +443,7 @@ const idTxt = r => r.id ? ' Your ID: ' + r.id + ' (save it).' : '';
 mkForm('f-mreg', [['name','Full name','text',1],['phone','Mobile','tel',1],['whatsapp','WhatsApp (if different)','tel',0],
   ['experience','Years of experience','number',0],['gangSize','Gang size (workers)','number',0],
   ['zones','Zones you work in','text',0,'e.g. ZONE1, ZONE2'],['specializations','Specialisation','text',0,'slab, beam, column']],
-  'Register as mestri', v => post('registerMestri', v), r => '✅ Submitted!' + idTxt(r) + ' We verify and list you within 24 hours.');
+  'Register as mestri/contractor', v => post('registerMestri', v), r => '✅ Submitted!' + idTxt(r) + ' We verify and list you within 24 hours.');
 mkForm('f-sreg', [['company','Company name','text',1],['contactPerson','Contact person','text',1],['phone','Mobile','tel',1],
   ['email','Email','email',0],['zones','Zones you serve','text',0,'e.g. ZONE1, ZONE2'],['gst','GST number','text',0]],
   'Register company', v => post('registerSupplier', v), r => '✅ Submitted!' + idTxt(r) + ' After we activate you, use this ID under “Manage my stock”.');
@@ -449,7 +455,7 @@ mkForm('f-stock', [['supplierId','Supplier ID','text',1,'SUP-XXXXXXXX'],['phone'
 mkForm('f-post', [['name','Your name / company','text',1],['phone','Mobile','tel',1],['title','Project title','text',0,'e.g. G+2 slab — Kompally'],
   ['zone','Zone','sel',0,['ZONE1','ZONE2','ZONE3','ZONE4']],['slab','Slab (sq.ft)','number',1,'',1200],['beam','Beam (RFT)','number',0,'',80],
   ['cols','Columns','number',0,'',12],['days','Hire days','number',0,'',21]],
-  'Post project (free)', v => post('postProject', v), r => '✅ Posted! Mestris will send quotes — check “My projects & quotes”.' + idTxt(r));
+  'Post project (free)', v => post('postProject', v), r => '✅ Posted! Mestris/Contractors will send quotes — check “My projects & quotes”.' + idTxt(r));
 mkForm('f-contact', [['name','Name','text',1],['contact','Phone or email','text',1],['message','Your requirement','area',1]],
   'Send message', v => post('contactMessage', {...v, page:'contact'}), () => '✅ Message sent — we reply within 4 hours.');
 $('fillCalc').onclick = () => { const e = window.cur; if (!e) return toast('Enter valid sizes in the calculator first');
@@ -465,7 +471,7 @@ async function loadMestris() {
   box.innerHTML = mCache.length ? mCache.map(m => `<div class="card"><div class="who"><span class="av">${esc(ini(m.name))}</span><div><h4>${esc(m.name)}</h4><span class="stars">${stars(m.rating)}</span></div>${isT(m.verified)?'<span class="badge">✔ Verified</span>':''}</div>
     <div class="chips"><span><b>${esc(m.experience_years||'—')}</b> yrs</span><span>Gang of <b>${esc(m.gang_size||'—')}</b></span></div>
     <div class="meta">Zones: ${esc(m.zones||'—')}<br>${esc(m.specializations||'Slab, beam, column')}</div><div class="acts">${contactBtns(m.phone)}</div></div>`).join('')
-    : '<div class="empty">No mestris listed yet — be the first: use “Register / get listed”.</div>';
+    : '<div class="empty">No mestris/contractors listed yet — be the first: use “Register / get listed”.</div>';
 }
 async function loadSuppliers() {
   const box = $('sDir'); if (!sCache) { box.innerHTML = sk(6); try { sCache = await get('getSuppliers'); } catch (e) { box.innerHTML = errBox('loadSuppliers'); return; } }
@@ -490,7 +496,7 @@ async function loadBoard() {
   box.innerHTML = '<div class="empty">Loading…</div>';
   try {
     const r = await get('getProjects', {phone: ph});
-    box.innerHTML = (r.unlocked ? '' : '<div class="note" style="margin-bottom:12px">Enter your registered &amp; listed mestri mobile above to see builder contacts and send quotes.</div>') +
+    box.innerHTML = (r.unlocked ? '' : '<div class="note" style="margin-bottom:12px">Enter your registered &amp; listed mestri/contractor mobile above to see builder contacts and send quotes.</div>') +
       '<div class="dir">' + (r.projects.length ? r.projects.map(p => { const id = esc(p.project_id);
       return `<div class="card"><h4>${esc(p.title)}</h4><div class="meta">${esc(p.location_zone)} • Slab ${esc(p.slab_sqft)} sq.ft • Beam ${esc(p.beam_rft)} RFT • ${esc(p.columns)} cols • ${esc(p.hire_days)} days<br>Posted ${fd(p.posted_at)}</div>
       ${r.unlocked ? `<div class="meta"><b>${esc(p.builder_contact)}</b></div><div class="acts">${contactBtns(p.builder_contact)}<button class="b q" data-q="${id}">Send quote</button></div><div id="qf-${id}"></div>` : ''}</div>`; }).join('')
@@ -577,13 +583,13 @@ function render() {
 }
 function logEst() { const e = window.cur; if (e) post('logEstimate', {...e.geo, grandTotal: e.grand, perSqft: e.perSqft, steelKg: Math.round(e.steelKg), inputs: e.geo}); }
 $('csvBtn').onclick = () => { const e = window.cur; if (!e) return toast('Enter valid sizes first'); const g = e.geo;
-  const rows = [['BUILDIT CENTRING ESTIMATE'],['Generated', new Date().toLocaleString()],['Slab sqft',g.slab,'Beam RFT',g.beam,'Columns',g.cols,'Hire days',g.days],[],['CODE','ITEM','QTY','UNIT','RATE','TOTAL'],
+  const rows = [['BUILDERAPP CENTRING ESTIMATE'],['Generated', new Date().toLocaleString()],['Slab sqft',g.slab,'Beam RFT',g.beam,'Columns',g.cols,'Hire days',g.days],[],['CODE','ITEM','QTY','UNIT','RATE','TOTAL'],
     ...e.items.map(i => [i.code,i.name,i.qty,i.unit,i.rate,i.total]),['','','','','GRAND TOTAL',e.grand],['','','','','Per sq.ft',e.perSqft]];
   const csv = rows.map(r => r.map(c => `"${String(c ?? '').replace(/"/g,'""')}"`).join(',')).join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8;'})); a.download = 'Centring_Estimate_' + Date.now() + '.csv';
   document.body.appendChild(a); a.click(); a.remove(); logEst(); };
 $('shareBtn').onclick = () => { const e = window.cur; if (!e) return toast('Enter valid sizes first'); const g = e.geo;
-  const t = `Centring estimate\nSlab ${g.slab} sq.ft, Beam ${g.beam} RFT, ${g.cols} columns, ${g.days} days\nCentring: ${inr(e.grand - e.cat.permanent_steel)}\nSteel (${Math.round(e.steelKg)} kg): ${inr(e.cat.permanent_steel)}\nTOTAL: ${inr(e.grand)} (${inr(e.perSqft)}/sq.ft, excl. GST)\nvia BuildIT`;
+  const t = `Centring estimate\nSlab ${g.slab} sq.ft, Beam ${g.beam} RFT, ${g.cols} columns, ${g.days} days\nCentring: ${inr(e.grand - e.cat.permanent_steel)}\nSteel (${Math.round(e.steelKg)} kg): ${inr(e.cat.permanent_steel)}\nTOTAL: ${inr(e.grand)} (${inr(e.perSqft)}/sq.ft, excl. GST)\nvia BuilderAPP`;
   window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener'); logEst(); };
 $('resetBtn').onclick = () => { Object.entries({slabArea:1200,beamLength:80,columnCount:12,hireDays:21,steelRate:72,slabSteelKg:5.2,beamSteelKg:9.5,colSteelKg:58,colArea:3.6}).forEach(([k,v]) => $(k).value = v);
   $('zoneSelect').value = 'ZONE2'; if (!$('zoneSelect').value) $('zoneSelect').selectedIndex = 0;
@@ -891,8 +897,8 @@ $('apRun').onclick = runAutoPlan;
 $('apStart').value = $('apStart').value || new Date().toISOString().slice(0,10);
 </script>
 <script>
-(()=>{const KEY='buildit.db',KS=['projects','tasks','logs','costs','materials','pays','photos'];let db;
-try{db=JSON.parse(ls.get(KEY)||'{}')}catch(e){db={}} KS.forEach(k=>db[k]=db[k]||[]);db.del=db.del||{};KS.forEach(k=>db[k].forEach(x=>x.u=x.u||1));
+(()=>{const KEY='builderApp.db',KS=['projects','tasks','logs','costs','materials','pays','photos'];let db;
+try{db=JSON.parse(ls.get(KEY)||ls.get('buildit.db')||'{}')}catch(e){db={}} KS.forEach(k=>db[k]=db[k]||[]);db.del=db.del||{};KS.forEach(k=>db[k].forEach(x=>x.u=x.u||1));
 const kill=(k,x)=>{db.del[x.id]={k,u:Date.now(),pid:x.pid,own:ownOf(x.pid||x.id)}};
 const today=()=>new Date().toLocaleDateString('en-CA'), pn=id=>(db.projects.find(p=>p.id===id)||{}).name||'';
 const sum=a=>a.reduce((s,c)=>s+(+c.amount||0),0);
@@ -900,7 +906,7 @@ const save=(local)=>{if(!local)setTimeout(queue,0);ls.set(KEY,JSON.stringify(db)
 const add=(k,o)=>{db[k].unshift({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...o,u:Date.now()});save()};
 const row=(k,x,main,sub,extra='')=>`<div class="it"><div><b>${esc(main)}</b><small>${esc(sub)}</small>${extra}</div>${k==='tasks'?`<button data-done="${x.id}">${x.done?'Reopen':'Done'}</button>`:''}<button data-del="${k}:${x.id}" aria-label="Delete">✕</button></div>`;
 const view={
- projects:p=>{const t=db.tasks.filter(x=>x.pid===p.id),pc=t.length?Math.round(t.filter(x=>x.done).length/t.length*100):0,s=sum(db.costs.filter(c=>c.pid===p.id));return row('projects',p,p.name,[p.client,p.site,p.due&&'due '+fd(p.due)].filter(Boolean).join(', '),`<progress max="100" value="${pc}"></progress><small>${pc}% of tasks done. Spent ${inr(s)} of ${inr(p.budget)}${+p.budget&&s>+p.budget?' (over budget)':''}</small>`)},
+ projects:p=>{const t=db.tasks.filter(x=>x.pid===p.id),pc=t.length?Math.round(t.filter(x=>x.done).length/t.length*100):0,s=sum(db.costs.filter(c=>c.pid===p.id));return row('projects',p,p.name,[p.client,p.site,p.due&&'due '+fd(p.due)].filter(Boolean).join(', '),`<progress max="100" value="${pc}"></progress><small>${pc}% of tasks done. Spent ${inr(s)} of ${inr(p.budget)}${+p.budget&&s>+p.budget?' (over budget)':''}</small>`+extras(p))},
  tasks:t=>{const s=sum(db.costs.filter(c=>c.tid===t.id));return row('tasks',t,(t.done?'✓ ':'')+t.name,[pn(t.pid),t.who,t.start&&'start '+fd(t.start),t.due&&'due '+fd(t.due),t.crit&&'critical',(t.budget||s)&&'spent '+inr(s)+' of '+inr(t.budget)+(s>(+t.budget||0)?' (over budget)':'')].filter(Boolean).join(', '))},
  logs:l=>row('logs',l,l.name,[fd(l.date),pn(l.pid),(l.workers||0)+' workers',l.weather,l.issue&&'Issue: '+l.issue].filter(Boolean).join(', ')),
  costs:c=>row('costs',c,inr(c.amount)+' · '+c.name,[fd(c.date),pn(c.pid),(db.tasks.find(t=>t.id===c.tid)||{}).name,c.cat].filter(Boolean).join(', '))};
@@ -921,8 +927,23 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-del]'),n=e
  if(e.target.closest('.menu'))document.body.classList.toggle('side');else if(s||e.target.id==='shade'||e.target.closest('#bar [data-p]'))document.body.classList.remove('side')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('side')});
 $('toProj').onclick=()=>{const c=window.cur;if(!c)return toast('Enter job sizes first');const name=prompt('Project name');if(name){add('projects',{name,budget:Math.round(c.grand)});location.hash='projects'}};
-$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='buildit-backup-'+today()+'.json';a.click()};
-$('rs').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!KS.slice(0,4).every(k=>Array.isArray(d[k])))throw 0;if(confirm('Replace your data with this backup? When signed in, this also replaces the cloud copy.')){KS.forEach(k=>d[k]=d[k]||[]);const now=Date.now();d.del={...db.del};KS.forEach(k=>{const ids=new Set(d[k].map(x=>x.id));db[k].forEach(x=>{if(!ids.has(x.id))d.del[x.id]={k,u:now}});d[k].forEach(x=>{x.u=now;delete d.del[x.id]})});d.owner=db.owner;db=d;save()}}catch(x){toast('Not a BuildIT backup file')}e.target.value=''};
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='builderapp-backup-'+today()+'.json';a.click()};
+$('rs').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!KS.slice(0,4).every(k=>Array.isArray(d[k])))throw 0;if(confirm('Replace your data with this backup? When signed in, this also replaces the cloud copy.')){KS.forEach(k=>d[k]=d[k]||[]);const now=Date.now();d.del={...db.del};KS.forEach(k=>{const ids=new Set(d[k].map(x=>x.id));db[k].forEach(x=>{if(!ids.has(x.id))d.del[x.id]={k,u:now}});d[k].forEach(x=>{x.u=now;delete d.del[x.id]})});d.owner=db.owner;db=d;save()}}catch(x){toast('Not a BuilderApp backup file')}e.target.value=''};
+
+const ROLES=['Builder / Owner','Mestri/Contractor','Supplier','Engineer'];
+const opts=v=>'<option value="">Not set</option>'+ROLES.map(r=>`<option${r===v?' selected':''}>${r}</option>`).join('');
+function mapUrl(g){g=String(g||'').trim();if(/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(g))return'https://www.google.com/maps?q='+g.replace(/\s/g,'');return/^https:\/\/(maps\.app\.goo\.gl\/|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.)/.test(g)?g:''}
+function locate(cb){if(!navigator.geolocation)return toast('Location is not available on this device');navigator.geolocation.getCurrentPosition(p=>cb(p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6)),()=>toast('Could not get location. Paste a Google Maps link instead.'),{enableHighAccuracy:true,timeout:10000})}
+function extras(p){const u=mapUrl(p.geo),P=p.plan,g=P&&P.g;
+ const who=(p.people||[]).map(x=>`${x.role}: ${x.name}${x.phone?' '+x.phone:''}`).join('; ');
+ return `<small>${p.role?'My role: '+esc(p.role)+'. ':''}${who?esc(who):''}</small><small>${u?`<a href="${esc(u)}" target="_blank" rel="noopener">View on Google Maps</a> `:''}<button type="button" data-geo="${p.id}">${u?'Update':'Tag'} current location</button></small>`+(g?`<details><summary>Centring parameters from Auto Plan</summary><small>Slab ${g.slab} sq.ft × ${g.floors} slab(s), beam ${g.beam} RFT, ${g.cols} columns, hire ${esc(P.hire)} days, ${esc(P.zone)}, ${esc(P.type)}</small><small>Steel: slab ${g.slabSteelKg} kg/sq.ft, beam ${g.beamSteelKg} kg/RFT, column ${g.colSteelKg} kg</small><small>Output: formwork ${P.fw} m², steel ${P.steel} kg, concrete ${P.conc} m³, ${P.dur} working days (P80 ${P.p80})</small><button type="button" data-load="${p.id}">Open in Centring calculator</button></details>`:'')}
+function loadPlan(p){const P=p.plan,g=P.g;[['slabArea',g.slab],['beamLength',g.beam],['columnCount',g.cols],['hireDays',P.hire],['zoneSelect',P.zone],['projectSelect',P.type],['steelRate',P.rate],['slabSteelKg',g.slabSteelKg],['beamSteelKg',g.beamSteelKg],['colSteelKg',g.colSteelKg],['colArea',P.colArea]].forEach(([i,v])=>{const e=$(i);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))});location.hash='centring';toast('Loaded '+p.name)}
+document.querySelector('form[data-k=projects] [name=role]').innerHTML=opts();
+$('geoNow').onclick=()=>locate(v=>document.querySelector('form[data-k=projects] [name=geo]').value=v);
+document.addEventListener('click',e=>{const g=e.target.closest('[data-geo]'),l=e.target.closest('[data-load]');
+ if(g)locate(v=>{const p=db.projects.find(x=>x.id===g.dataset.geo);p.geo=v;p.u=Date.now();save();toast('Location saved')});
+ if(l)loadPlan(db.projects.find(x=>x.id===l.dataset.load))});
+document.querySelectorAll('[data-grp]').forEach(b=>{const k=b.dataset.grp,box=$('g-'+k),set=c=>{box.hidden=c;b.setAttribute('aria-expanded',!c);ls.set('builderApp.fold.'+k,c?'1':'')};set(!!ls.get('builderApp.fold.'+k));b.onclick=()=>set(!box.hidden)});
 
 /* ---- link costs to tasks ---- */
 const cf=document.querySelector('form[data-k=costs]');
@@ -939,20 +960,27 @@ $('apApply').onclick=()=>{const P=window.ap;if(!P)return;let p=db.projects.find(
  if(p){if(!confirm('Set the budget and planned tasks of "'+p.name+'" from this plan? Edited BOQ rates will be replaced.'))return}
  else{const name=prompt('Project name');if(!name)return;add('projects',{name});p=db.projects[0]}
  const now=Date.now(),b=budgets(P),day=n=>addWorkDays(P.start,Math.round(n),P.g.workDays).toLocaleDateString('en-CA'),keep=new Set();
+ const t=P.t,v=i=>$(i).value;p.plan={g:P.g,zone:v('zoneSelect'),type:v('projectSelect'),hire:v('hireDays'),rate:v('steelRate'),colArea:v('colArea'),fw:Math.round(t.slabFw+t.beamFw+t.colFw),steel:Math.round(t.stSlab+t.stBeam+t.stCol+t.stFoot),conc:+(t.slabVol+t.beamVol+t.colVol+t.footVol).toFixed(1),dur:P.sched.projDur,p80:Math.round(P.pert.p80)};
  Object.assign(p,{acts:P.acts.map(a=>({id:a.id,boq:a.boq,qty:a.qty})),budget:P.boq.grand,due:day(P.sched.projDur),boq:P.boq.lines,u:now});
  [...P.acts].sort((x,y)=>y.es-x.es).forEach(a=>{const id=p.id+'-'+a.id;keep.add(id);let t=db.tasks.find(x=>x.id===id);if(!t){t={id,pid:p.id,done:false};db.tasks.unshift(t);delete db.del[id]}Object.assign(t,{name:a.name,start:day(a.es),due:day(a.ef),budget:b[a.id]||0,codes:a.boq,crit:a.crit,plan:true,u:now})});
  db.tasks=db.tasks.filter(t=>{if(t.pid!==p.id||!t.plan||keep.has(t.id))return true;if(db.costs.some(c=>c.tid===t.id)){t.budget=0;t.u=now;return true}kill('tasks',t);return false});
  save();toast(keep.size+' tasks added with budgets');location.hash='projects'};
 
 /* ---- login and cloud sync (Supabase REST) ---- */
-let ses;try{ses=JSON.parse(ls.get('buildit.session')||'null')}catch(e){ses=null}
+let ses;try{ses=JSON.parse(ls.get('builderApp.session')||ls.get('buildit.session')||'null')}catch(e){ses=null}
 let busy=false,again=false,timer;
-const say=m=>$('syncMsg').textContent=m;
-const setSes=x=>{ses=x;ls.set('buildit.session',JSON.stringify(x));ui()};
-function ui(){const on=!!SB_URL;$('auth').hidden=!on||!!ses;$('signed').hidden=!ses;say(!on?'Cloud sync is not set up yet. Data stays on this device.':ses?'Signed in as '+ses.email:'Sign in to sync across devices. Without it, data stays on this device.')}
+const say=m=>{$('syncMsg').textContent=m;$('dm').textContent=m};
+$('home').insertAdjacentHTML('beforeend','<dialog id="dlg"><h3 id="dt"></h3><p class="mut" id="dm" role="status"></p><button type="button" class="btn ghost" id="dx">Cancel</button></dialog>');
+$('dm').after($('auth'));const go=$('auth').querySelector('[value=in]');$('auth').querySelector('[value=up]').remove();
+document.querySelector('.hbtns').append($('signOut'));$('signOut').className='btn';
+function openAuth(mode){if(!SB_URL)return toast('Cloud sync is not set up');go.value=mode;go.textContent=$('dt').textContent=mode==='up'?'Create account':'Sign in';$('dm').textContent='';const d=$('dlg');d.showModal?d.showModal():d.setAttribute('open','')}
+const shut=()=>{const d=$('dlg');d.close?d.close():d.removeAttribute('open')};
+$('hIn').onclick=()=>openAuth('in');$('hUp').onclick=()=>openAuth('up');$('dx').onclick=shut;
+const setSes=x=>{ses=x;ls.set('builderApp.session',JSON.stringify(x));ui()};
+function ui(){const on=!!SB_URL;$('auth').hidden=!on||!!ses;$('signed').hidden=!ses;$('signOut').hidden=!ses;$('hIn').hidden=$('hUp').hidden=!!ses;if(ses&&$('dlg').open)shut();say(!on?'Cloud sync is not set up yet. Data stays on this device.':ses?'Signed in as '+ses.email:'Sign in from the Home page to sync across devices. Without it, data stays on this device.')}
 async function sb(path,body,token,prefer){const r=await fetch(SB_URL+path,{method:body?'POST':'GET',headers:{apikey:SB_KEY,'Content-Type':'application/json',...(token&&{Authorization:'Bearer '+token}),...(prefer&&{Prefer:prefer})},body:body&&JSON.stringify(body)});
  const t=await r.text(),j=t?JSON.parse(t):null;if(!r.ok)throw Object.assign(new Error(j?.msg||j?.error_description||j?.message||'Error '+r.status),{status:r.status});return j}
-const session=j=>({token:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in-60)*1000,uid:j.user.id,email:j.user.email});
+const session=j=>({token:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in-60)*1000,uid:j.user.id,email:j.user.email||'+'+j.user.phone});
 async function sync(){if(!ses)return;if(busy){again=true;return}busy=true;const uid=ses.uid;
  try{if(Date.now()>ses.exp){const j=await sb('/auth/v1/token?grant_type=refresh_token',{refresh_token:ses.refresh});if(!ses)return;setSes(session(j))}
   say('Syncing…');const rows=[];for(let o=0;;){const page=await sb('/rest/v1/records?select=user_id,id,kind,data,u,deleted&order=user_id,id&limit=1000&offset='+o,null,ses.token);rows.push(...page);o+=page.length;if(!page.length)break}
@@ -969,11 +997,11 @@ async function sync(){if(!ses)return;if(busy){again=true;return}busy=true;const 
  catch(e){if(e.status===400||e.status===401){setSes(null);say('Please sign in again. Your data is still on this device.')}else say('Not synced: '+e.message+'. Changes are kept on this device.')}
  finally{busy=false;if(again){again=false;queue()}}}
 function queue(){clearTimeout(timer);if(ses)timer=setTimeout(sync,1500)}
-$('auth').onsubmit=async e=>{e.preventDefault();const f=e.target,up=e.submitter?.value==='up',c={email:f.elements.email.value.trim(),password:f.elements.pw.value};say('Please wait…');
- try{const j=await sb(up?'/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname):'/auth/v1/token?grant_type=password',c);if(!j.access_token)return say('Check your email to confirm the account, then sign in.');
+$('auth').onsubmit=async e=>{e.preventDefault();const f=e.target,up=e.submitter?.value==='up',id=f.elements.email.value.trim(),mob=/^(\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/.test(id),c={...(mob?{phone:'+91'+d10(id)}:{email:id}),password:f.elements.pw.value};if(!mob&&!id.includes('@'))return say('Enter a valid email or 10-digit mobile number.');say('Please wait…');
+ try{let j=await sb(up?'/auth/v1/signup?redirect_to='+encodeURIComponent(location.origin+location.pathname):'/auth/v1/token?grant_type=password',c);if(!j.access_token){if(!mob)return say('Check your email to confirm the account, then sign in.');const otp=prompt('Enter the OTP sent to '+c.phone);if(!otp)return say('Account not verified yet.');j=await sb('/auth/v1/verify',{type:'sms',phone:c.phone,token:otp.trim()})}
   const has=KS.some(k=>db[k].length);
   if(db.owner&&db.owner!==j.user.id){if(has&&!confirm('This device holds another account\'s data. Remove it and continue? Download a backup first if it was not synced.'))return ui();db={del:{}};KS.forEach(k=>db[k]=[])}
-  else if(!db.owner&&has&&!confirm('Upload the data on this device to '+c.email+'?'))return ui();
+  else if(!db.owner&&has&&!confirm('Upload the data on this device to '+id+'?'))return ui();
   db.owner=j.user.id;save(true);f.reset();setSes(session(j));sync()}catch(x){say(x.message)}};
 $('syncNow').onclick=sync;
 $('signOut').onclick=()=>{if(confirm('Sign out? Data stays on this device.'))setSes(null)};
@@ -1001,13 +1029,14 @@ function drawHub(){const sel=$('hp');if(!sel)return;const v=sel.value;sel.innerH
   h+=box(`<b>Planned ${av(planned)}% · Actual ${av(pc)}%</b>`)+T.map(t=>box(`<b>${esc(t.name)}</b><br>Planned ${planned(t)}%, actual ${pc(t)}%${(t.due&&t.due<tdy()&&pc(t)<100)||planned(t)-pc(t)>10?' <b>DELAYED</b>':''}<label class="f">% done<input type="number" min="0" max="100" data-pct="${t.id}" value="${pc(t)}"></label><label class="f">Add photo<input type="file" accept="image/*" data-photo="${t.id}"></label>${of('photos').filter(f=>f.tid===t.id).map(f=>`<img src="${esc(f.img)}" alt="Site photo ${fd(f.date)}" style="width:96px;margin:4px">${act('delp',f.id,'Remove')}`).join('')}`)).join('')}
  if(hv==='pay'){const P=of('pays'),tot=f=>sum(P.filter(f));
   h+=box(`Received from client: <b>${inr(tot(x=>x.type==='stage'&&x.done))}</b><br>Due from client: <b>${inr(tot(x=>x.type==='stage'&&!x.done))}</b><br>Paid out (all costs): <b>${inr(sum(of('costs')))}</b><br>Due to vendors: <b>${inr(tot(x=>x.type==='bill'&&!x.done))}</b>`)+P.map(x=>box(`${x.type==='stage'?'Client stage':'Vendor bill'}: <b>${esc(x.name)}</b> ${inr(x.amount)}${x.by?', due '+fd(x.by):''} ${x.done?'✓ Settled':act('settle',x.id,x.type==='stage'?'Mark received':'Mark paid')}`)).join('')+`<form data-f="pays"><select name="type"><option value="stage">Client stage payment</option><option value="bill">Vendor bill</option></select>${inp('name','Stage or vendor')}${inp('amount','Amount ₹','number')}${inp('by','Due date','date')}<button class="btn">Add</button></form>`}
- if(hv==='team')h+=!ses?'<p>Sign in to share projects.</p>':p.own?'<p>This project is shared with you.</p>':`<p class="mut">Members can see and edit everything in this project, including payments. They must create an account with the same email.</p><form data-f="team">${inp('email','Member email','email')}<button class="btn">Add</button> <button class="btn ghost" name="rm" value="1">Remove</button></form>${act('team','','Show members')}<p id="tm"></p>`;
+ if(hv==='team')h+=box(`<label class="f">My role in this project<select data-myrole>${opts(p.role)}</select></label>`)+(p.people||[]).map((x,i)=>box(`<b>${esc(x.name)}</b>, ${esc(x.role)} ${esc([x.phone,x.email].filter(Boolean).join(', '))} ${act('unlink',i,'Remove')}`)).join('')+`<form data-f="team"><select name="role">${ROLES.map(r=>`<option>${r}</option>`).join('')}</select>${inp('name','Name')}${inp('phone','Mobile','tel')}${inp('email','Email (gives app access)','email')}<button class="btn">Link to project</button></form><p class="mut">${!ses?'Sign in to give people access by email.':p.own?'This project is shared with you. Only the owner can give access.':'Anyone linked with an email can see and edit the whole project, including payments, after creating an account with that email. Mobile-only entries are contact records.'}</p>`;
  hb.innerHTML=h}
 async function team(method,q,body){if(Date.now()>ses.exp)await sync();const r=await fetch(SB_URL+'/rest/v1/members'+q,{method,headers:{apikey:SB_KEY,Authorization:'Bearer '+ses.token,'Content-Type':'application/json',Prefer:'resolution=ignore-duplicates'},body:body&&JSON.stringify(body)});if(!r.ok)throw Error('Team update failed ('+r.status+')');return method==='GET'?r.json():null}
 const done=()=>{document.activeElement?.blur();save();draw()};
 $('hp').onchange=drawHub;
 $('hb').addEventListener('click',async e=>{const b=e.target.closest('[data-h]');if(!b)return;const a=b.dataset.h,id=b.dataset.id,p=db.projects.find(x=>x.id===$('hp').value),now=Date.now();
  if(a==='view'){hv=id;b.blur();return drawHub()}
+ if(a==='unlink'){const x=p.people[+id];if(!confirm('Remove '+x.name+' from this project?'))return;if(x.email&&ses&&!p.own){try{await team('DELETE',`?pid=eq.${p.id}&email=eq.${encodeURIComponent(x.email)}`)}catch(err){return toast(err.message)}}p.people.splice(+id,1);p.u=now;return done()}
  if(a==='team')return team('GET','?select=email&pid=eq.'+p.id).then(r=>$('tm').textContent=r.map(x=>x.email).join(', ')||'No members yet').catch(x=>toast(x.message));
  if(a==='boq'){p.boq.forEach((l,i)=>{const q=+$('hb').querySelector(`[data-q="${i}"]`).value||0,r=+$('hb').querySelector(`[data-r="${i}"]`).value||0;if(q!==l.qty||r!==l.rate){l.qty=q;l.rate=r;l.amount=Math.round(q*r)}});p.budget=sum(p.boq);p.u=now;
   if(p.acts){const B=budgets({boq:{lines:p.boq},acts:p.acts});db.tasks.forEach(t=>{const k=t.id.slice(p.id.length+1);if(t.pid===p.id&&t.plan&&p.acts.some(x=>x.id===k)){t.budget=B[k]||0;t.u=now}})}toast('BOQ saved')}
@@ -1016,18 +1045,38 @@ $('hb').addEventListener('click',async e=>{const b=e.target.closest('[data-h]');
  if(a==='delp'){db.photos=db.photos.filter(f=>{if(f.id===id)kill('photos',f);return f.id!==id})}
  done()});
 $('hb').addEventListener('change',e=>{const el=e.target,pid=$('hp').value;
+ if(el.matches('[data-myrole]')){const p=db.projects.find(x=>x.id===pid);p.role=el.value;p.u=Date.now();done()}
  if(el.dataset.pct){const t=db.tasks.find(x=>x.id===el.dataset.pct);t.pct=Math.min(100,Math.max(0,+el.value||0));t.done=t.pct===100;t.u=Date.now();done()}
  if(el.dataset.photo&&el.files[0]){const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,700/Math.max(img.width,img.height));c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
-   const data=c.toDataURL('image/jpeg',.55);try{localStorage.setItem('buildit.probe',data+data);localStorage.removeItem('buildit.probe')}catch(x){return toast('Device storage is full. Remove old photos.')}
+   const data=c.toDataURL('image/jpeg',.55);try{localStorage.setItem('builderApp.probe',data+data);localStorage.removeItem('builderApp.probe')}catch(x){return toast('Device storage is full. Remove old photos.')}
    add('photos',{pid,tid:el.dataset.photo,date:tdy(),img:data});done()};img.src=URL.createObjectURL(el.files[0])}});
 $('hb').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f)),pid=$('hp').value,k=f.dataset.f;
- if(k==='team'){const mail=o.email.trim().toLowerCase();if(!mail)return;try{await sync();if(e.submitter?.value)await team('DELETE',`?pid=eq.${pid}&email=eq.${encodeURIComponent(mail)}`);else await team('POST','',{pid,email:mail});toast(e.submitter?.value?'Member removed':'Member added');f.reset()}catch(x){toast(x.message)}return}
+ if(k==='team'){const p=db.projects.find(x=>x.id===pid),mail=o.email.trim().toLowerCase(),name=o.name.trim();if(!name)return toast('Enter a name');
+  if(mail&&ses&&!p.own){if(!confirm('Give '+mail+' full access, including payments?'))return;try{await sync();await team('POST','',{pid,email:mail})}catch(x){return toast(x.message)}}
+  p.people=[...(p.people||[]),{role:o.role,name,phone:o.phone.trim(),email:mail}];p.u=Date.now();toast(name+' linked');return done()}
  if(!o.name)return;if(k==='materials')o.by=o.by||tdy();o.qty!==undefined&&(o.qty=+o.qty||0);o.amount!==undefined&&(o.amount=+o.amount||0);add(k,{...o,pid});done()});
 ui();dates();draw();sync();
 const back=location.hash;
-if(/access_token=|error_description=/.test(back)){history.replaceState(null,'',location.pathname+'#dashboard');show('dashboard');say(back.includes('access_token=')?'Email confirmed. Please sign in.':'That link did not work or has expired. Try signing in, or create the account again.')}
+if(/access_token=|error_description=/.test(back)){history.replaceState(null,'',location.pathname+'#home');show('home');openAuth('in');say(back.includes('access_token=')?'Email confirmed. Please sign in.':'That link did not work or has expired. Try signing in, or create the account again.')}
 if('serviceWorker'  in navigator)navigator.serviceWorker.register('sw.js');
 })();
+</script>
+<script>
+(()=>{const D={BOQ:'Bill of Quantities: list of materials and work with quantity and cost',CPM:'Critical Path Method: finds the chain of tasks that sets the finish date',PERT:'Program Evaluation and Review Technique: estimates dates allowing for delay risk',ES:'Early Start: earliest day a task can begin',EF:'Early Finish: earliest day a task can end',LS:'Late Start: latest day a task can begin without delaying the project',LF:'Late Finish: latest day a task can end without delaying the project',TF:'Total Float: days a task can slip without delaying the project',WBS:'Work Breakdown Structure code',Dur:'Duration in working days',Qty:'Quantity',P50:'50% chance of finishing by this date',P80:'80% chance of finishing by this date',P90:'90% chance of finishing by this date',RCC:'Reinforced Cement Concrete',PCC:'Plain Cement Concrete',GST:'Goods and Services Tax',CSV:'Comma-Separated Values file, opens in Excel',JSON:'JavaScript Object Notation data file',RFT:'Running feet',DPC:'Damp Proof Course',MS:'Mild Steel',MEP:'Mechanical, Electrical and Plumbing',WP:'Waterproofing','sq.ft':'Square feet',sqft:'Square feet',cum:'Cubic metres','m³':'Cubic metres','m²':'Square metres',kg:'Kilograms',nos:'Numbers (count)',rmt:'Running metres',LS_unit:'Lump sum'};
+const re=/(BOQ|CPM|PERT|WBS|P50|P80|P90|RCC|PCC|GST|CSV|JSON|RFT|DPC|MEP|sq\.ft|sqft|m³|m²|\b(?:ES|EF|LS|LF|TF|MS|WP|Dur|Qty|cum|kg|nos|rmt)\b)/;
+const tip=document.createElement('div');tip.id='tip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.append(tip);
+const roots=[...document.querySelectorAll('#ap-boq,#ap-gantt,#ap-pert,#ap-res,#autoplan .tabs,#autoplan h2,#hb')];
+const mo=new MutationObserver(run);
+function run(){mo.disconnect();roots.forEach(r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];let n;while(n=w.nextNode())if(re.test(n.data)&&!n.parentElement.closest('abbr,option,select,textarea'))L.push(n);
+ L.forEach(n=>{const f=document.createDocumentFragment();n.data.split(re).forEach((x,i)=>{if(i%2&&D[x]){const a=document.createElement('abbr');a.textContent=x;a.dataset.x=D[x];a.tabIndex=0;f.append(a)}else f.append(x)});
+  const p=n.parentElement;if(/flex|grid/.test(getComputedStyle(p).display)){const sp=document.createElement('span');sp.append(f);n.replaceWith(sp)}else n.replaceWith(f)})});
+ roots.forEach(r=>mo.observe(r,{childList:true,subtree:true}))}
+run();
+const show=(a,x,y)=>{tip.textContent=a.dataset.x;tip.hidden=false;tip.style.left=Math.max(8,Math.min(x+14,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=(y+18+tip.offsetHeight>innerHeight?y-tip.offsetHeight-12:y+18)+'px'};
+const at=e=>{const a=e.target.closest&&e.target.closest('abbr[data-x]');a?show(a,e.clientX,e.clientY):tip.hidden=true};
+document.addEventListener('pointermove',at);document.addEventListener('pointerdown',at);
+document.addEventListener('focusin',e=>{if(e.target.matches('abbr[data-x]')){const r=e.target.getBoundingClientRect();show(e.target,r.left,r.bottom-12)}});
+document.addEventListener('focusout',()=>tip.hidden=true);addEventListener('scroll',()=>tip.hidden=true,true)})();
 </script>
 </body>
 </html>
